@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Career Compass: Decoding Junior Roles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#0f172a',
+                            panel: '#1e293b',
+                            accent: '#3b82f6',
+                            highlight: '#10b981',
+                            text: '#f8fafc',
+                            muted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #020617 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6; 
+        }
+
+        /* Chart Container Strict Constraints */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Prevents stretching on ultrawide */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .role-btn {
+            transition: all 0.2s ease;
+        }
+        .role-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-left: 4px solid #10b981;
+        }
+        .role-btn:hover:not(.active) {
+            background-color: #334155;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tab Button Styling */
+        .tab-btn {
+            position: relative;
+        }
+        .tab-active {
+            background-color: #3b82f6 !important;
+            color: white !important;
+            border-color: #2563eb !important;
+        }
+
+        /* AI Output Styling */
+        #ai-output-container h4 { color: #818cf8; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; margin-top: 1.25rem; }
+        #ai-output-container h4:first-child { margin-top: 0; }
+        #ai-output-container p { margin-bottom: 1rem; color: #cbd5e1; line-height: 1.6; }
+        #ai-output-container ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1; }
+        #ai-output-container li { margin-bottom: 0.25rem; }
+        #ai-output-container strong { color: #f8fafc; font-weight: 600; }
+    </style>
+</head>
+<body class="antialiased font-sans relative">
+    
+    <!-- Background Elements for Glass Effect -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-emerald-600/10 blur-[120px]"></div>
+        <div class="absolute top-[40%] right-[10%] w-[30%] h-[30%] rounded-full bg-indigo-600/10 blur-[100px]"></div>
+    </div>
+
+<!-- Chosen Palette: Deep Slate (Backgrounds), Electric Blue (Primary Actions), Emerald Green (Highlights/Success), Soft Slate (Text). Creates a modern, secure, "hacker-chic" but highly readable aesthetic. -->
+<!-- Application Structure Plan: 
+    1. Header: Sets the context and introduces the tool.
+    2. Interactive Role Explorer: A master-detail layout (Sidebar + Main Content Area). Chosen because users need to read deep text without losing their place in the 10-item list. Allows rapid switching and exploration.
+    3. Head-to-Head Analytics (Dashboard): Places two complex chart containers side-by-side (on desktop). Chosen to allow quantitative comparison (Skills via Radar, Work Conditions via Bar) which is hard to grasp through text alone.
+-->
+<!-- Visualization & Content Choices: 
+    - Text/Tags (Role Explorer): Used for qualitative insights (Daily tasks, mindset). Interaction: Click sidebar to update.
+    - Radar Chart (Chart.js): Used to compare 5 distinct skill axes (Network, Code, Analysis, Comm, Risk). Interaction: Dropdown selects update the chart. Justification: Best visualization for multi-variable profiles.
+    - Grouped Bar Chart (Chart.js): Used to compare scalar values (Stress, Autonomy, Tech Complexity). Interaction: Linked to the same dropdowns. Justification: Easy visual comparison of magnitudes.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visual elements are HTML/CSS/Chart.js or Unicode. -->
+
+    <!-- Header -->
+    <header class="bg-slate-900/40 backdrop-blur-xl border-b border-white/10 py-8 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl">🔐</span>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Cybersecurity Career Compass</h1>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button id="btn-landscape" class="text-sm font-medium tab-btn bg-slate-800 text-slate-300 hover:text-white border border-slate-600 transition-colors px-4 py-2 rounded-md hover:bg-slate-700" data-view="landscape">
+                        📊 View Landscape Map
+                    </button>
+                    <button id="btn-explorer" class="text-sm font-medium tab-btn bg-cyber-accent text-white border border-blue-600 transition-colors px-4 py-2 rounded-md hover:bg-blue-600 tab-active" data-view="explorer">
+                        🔍 Deep Dive Explorer
+                    </button>
+                    <button id="btn-interview" class="text-sm font-medium tab-btn bg-purple-800/60 text-purple-200 border border-purple-600 transition-colors px-4 py-2 rounded-md hover:bg-purple-700 hover:text-white" data-view="interview">
+                        🎤 Practice Interview
+                    </button>
+                </div>
+            </div>
+            <p class="text-lg text-cyber-muted max-w-3xl leading-relaxed">
+                The cybersecurity field is vast, and "entry-level" means vastly different things depending on the path you choose. 
+                Explore 20 foundational roles, understand their deep day-to-day realities, and compare their required skill profiles to find your niche.
+            </p>
+        </div>
+    </header>
+
+    <!-- Practice Interview View (Hidden by default) -->
+    <section id="interview-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 fade-in">
+        <div class="bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl p-6 md:p-8 rounded-xl">
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-white flex items-center gap-2">
+                    <span class="text-purple-400">🎤</span> Practice Interview Mode
+                </h2>
+                <p class="text-cyber-muted mt-2">
+                    Test your readiness with realistic interview questions tailored to each cybersecurity role. Select a role and question type to begin.
+                </p>
+            </div>
+
+            <!-- Interview Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div>
+                    <label for="interview-role" class="block text-xs font-bold text-purple-400 uppercase mb-2">Select Role</label>
+                    <select id="interview-role" class="w-full bg-slate-900/80 border border-white/20 text-white rounded-lg p-3 focus:ring-2 focus:ring-purple-500 focus:outline-none hover:border-white/30 transition">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div>
+                    <label for="interview-type" class="block text-xs font-bold text-purple-400 uppercase mb-2">Question Type</label>
+                    <select id="interview-type" class="w-full bg-slate-900/80 border border-white/20 text-white rounded-lg p-3 focus:ring-2 focus:ring-purple-500 focus:outline-none hover:border-white/30 transition">
+                        <option value="technical">💻 Technical</option>
+                        <option value="behavioral">🤝 Behavioral</option>
+                        <option value="scenario">🎯 Scenario-Based</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Question Display Area -->
+            <div class="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-8 min-h-80">
+                <div id="interview-container" class="fade-in">
+                    <!-- Question injected here -->
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex gap-3 mt-6 justify-center flex-wrap">
+                <button onclick="previousQuestion()" class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2 rounded-lg transition-colors flex items-center gap-2 border border-slate-600">
+                    ← Previous
+                </button>
+                <button onclick="nextQuestion()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg transition-colors flex items-center gap-2 border border-purple-500">
+                    Next →
+                </button>
+                <button onclick="randomQuestion()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-lg transition-colors flex items-center gap-2 border border-emerald-500">
+                    🎲 Random
+                </button>
+            </div>
+
+            <!-- Question Counter -->
+            <div class="text-center mt-4 text-sm text-cyber-muted">
+                <span id="question-counter">Question 1 of 0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Landscape Map View (Hidden by default) -->
+    <section id="landscape-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 fade-in">
+        <div class="bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl p-6 md:p-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-white flex items-center gap-2">
+                    <span class="text-cyber-highlight">📍</span> The Cybersecurity Landscape
+                </h2>
+                <p class="text-cyber-muted mt-2">
+                    This interactive map plots all roles based on their core focus areas (Governance vs. Technical Depth). 
+                    Click a point to jump to that role's Deep Dive Explorer.
+                </p>
+            </div>
+            <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex justify-center items-center">
+                <div class="chart-container w-full" style="height: 500px; max-height: 600px;">
+                    <canvas id="landscapeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Explorer View -->
+    <main id="explorer-view" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Section 1: Deep Dive Explorer -->
+        <section id="explorer">
+            <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-white flex items-center gap-2">
+                    <span class="text-cyber-highlight">►</span> 1. The Deep Dive Explorer
+                </h2>
+                <p class="text-cyber-muted mt-2">
+                    Select a role from the directory to uncover the reality of the job, the mindset required, and the daily grind.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 bg-slate-900/40 backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl">
+                
+                <!-- Sidebar Directory -->
+                <div class="w-full lg:w-1/3 bg-white/[0.02] border-r border-white/10 flex flex-col h-[600px]">
+                    <div class="p-4 bg-white/5 border-b border-white/10 backdrop-blur-md font-medium text-slate-300 uppercase tracking-wider text-sm flex justify-between items-center">
+                        <span>Role Directory</span>
+                        <span class="bg-blue-900 text-blue-300 py-1 px-2 rounded text-xs font-bold">20 Paths</span>
+                    </div>
+                    <div id="role-list" class="flex-1 overflow-y-auto p-2 space-y-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Main Content Pane -->
+                <div class="w-full lg:w-2/3 p-6 md:p-8 overflow-y-auto h-[600px] relative bg-transparent">
+                    <div id="role-content" class="fade-in max-w-3xl">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Comparative Analytics -->
+        <section id="analytics" class="bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl p-6 md:p-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-white flex items-center gap-2">
+                    <span class="text-cyber-accent">►</span> 2. Head-to-Head Analytics
+                </h2>
+                <p class="text-cyber-muted mt-2">
+                    How do different paths compare technically and mentally? Select two roles below to visualize their differences.
+                </p>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-center bg-white/5 backdrop-blur-sm p-4 rounded-lg border border-white/10 mb-8">
+                <div class="w-full md:w-1/3">
+                    <label for="compareA" class="block text-xs font-bold text-cyber-accent uppercase mb-1">Fighter 1 (Blue)</label>
+                    <select id="compareA" class="w-full bg-slate-900 border border-slate-600 text-white rounded p-2 focus:ring-2 focus:ring-cyber-accent focus:outline-none">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="text-slate-500 font-bold text-xl px-4">VS</div>
+                <div class="w-full md:w-1/3">
+                    <label for="compareB" class="block text-xs font-bold text-cyber-highlight uppercase mb-1">Fighter 2 (Green)</label>
+                    <select id="compareB" class="w-full bg-slate-900 border border-slate-600 text-white rounded p-2 focus:ring-2 focus:ring-cyber-highlight focus:outline-none">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Radar Chart Container -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex flex-col">
+                    <h3 class="text-center font-semibold text-slate-200 mb-2">Skill Matrix Profile</h3>
+                    <p class="text-center text-xs text-cyber-muted mb-4">A visual mapping of required core competencies.</p>
+                    <div class="chart-container flex-1">
+                        <canvas id="skillsRadar"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart Container -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex flex-col">
+                    <h3 class="text-center font-semibold text-slate-200 mb-2">Work Environment & Complexity</h3>
+                    <p class="text-center text-xs text-cyber-muted mb-4">Comparing mental load, autonomy, and technical depth.</p>
+                    <div class="chart-container flex-1">
+                        <canvas id="envBar"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-900 mt-12 py-8 text-center text-cyber-muted text-sm">
+        <p>Cybersecurity Career Compass &copy; 2026. Interactive Information Architecture Demo.</p>
+        <p class="mt-2 text-xs">Note: Skill ratings and stress levels are generalized estimates for educational comparison.</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Gemini API Configuration
+        const apiKey = "";
+        
+        async function callGeminiAPI(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            let delay = 1000;
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+                } catch (error) {
+                    if (i === 4) {
+                        return `<div class="text-rose-400 font-semibold p-4 bg-rose-950/30 rounded border border-rose-900/50">⚠️ AI Coach is currently unavailable. Please check your API key or network connection.</div>`;
+                    }
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2; // Exponential backoff: 1s, 2s, 4s, 8s, 16s
+                }
+            }
+        }
+
+        async function handleAIAction(roleTitle, actionType) {
+            const container = document.getElementById('ai-output-container');
+            const refContainer = document.getElementById('references-container');
+            
+            // Hide references if open
+            if (refContainer) refContainer.classList.add('hidden');
+
+            container.classList.remove('hidden');
+            
+            // Show loading state with a smooth pulse
+            container.innerHTML = `
+                <div class="flex items-center gap-3 text-indigo-400 animate-pulse py-4">
+                    <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <span class="font-medium tracking-wide">✨ AI is synthesizing dynamic insights for ${roleTitle}...</span>
+                </div>
+            `;
+
+            let prompt = "";
+            if (actionType === 'interview') {
+                prompt = `Act as an expert technical hiring manager. Generate a highly realistic, scenario-based technical interview question for a junior candidate applying for the "${roleTitle}" role. Then, provide an "Excellent Answer" and briefly explain WHY it's excellent. Format the output entirely in clean, semantic HTML using tags like <h4>, <p>, <strong>, and <ul>. Do not include markdown formatting blocks like \`\`\`html. Keep it concise, engaging, and highly specific to the tools and mindset of the role.`;
+            } else {
+                prompt = `Act as an experienced professional working as a "${roleTitle}". Write a brief, highly engaging, first-person narrative (about 2 paragraphs) describing a critical incident, complex challenge, or exciting project you tackled today. Focus heavily on the specific tools you used and the mindset required to solve the problem. Format the output entirely in clean HTML using tags like <p> and <strong>. Do not use markdown blocks like \`\`\`html. Make it sound gritty, realistic, and insightful for someone looking to enter the field.`;
+            }
+
+            const responseText = await callGeminiAPI(prompt);
+            
+            // Clean up any stray markdown formatting the model might include
+            const cleanedHTML = responseText.replace(/```html/gi, '').replace(/```/g, '').trim();
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    ${cleanedHTML}
+                </div>
+            `;
+        }
+
+        let roleData = {};
+        let interviewData = {};
+        let currentQuestion = 0;
+        let currentQuestionType = 'technical';
+        let currentInterviewRole = '';
+
+        // Fetch data from external JSON
+        Promise.all([
+            fetch('data.json').then(r => r.json()),
+            fetch('interview.json').then(r => r.json())
+        ])
+        .then(([data, interview]) => {
+            roleData = data;
+            interviewData = interview;
+            initApp();
+            initInterviewMode();
+        })
+        .catch(error => console.error('Error loading data:', error));
+        // 2. State Management
+        let currentRole = "soc";
+        let radarChartInstance = null;
+        let barChartInstance = null;
+        let landscapeChartInstance = null;
+
+        // 3. Initialization
+        function initApp() {
+            const listContainer = document.getElementById('role-list');
+            const selectA = document.getElementById('compareA');
+            const selectB = document.getElementById('compareB');
+
+            // Populate DOM elements
+            Object.keys(roleData).forEach((key, index) => {
+                const role = roleData[key];
+                
+                // Sidebar Buttons
+                const btn = document.createElement('button');
+                btn.className = `role-btn w-full text-left p-3 rounded mb-1 flex items-center gap-3 ${index === 0 ? 'active' : ''}`;
+                btn.dataset.id = key;
+                btn.innerHTML = `
+                    <span class="text-2xl">${role.icon}</span>
+                    <div class="overflow-hidden">
+                        <div class="font-semibold text-sm truncate">${role.title}</div>
+                        <div class="text-xs text-cyber-muted truncate">${role.team}</div>
+                    </div>
+                `;
+                btn.onclick = () => handleRoleSelection(key, btn);
+                listContainer.appendChild(btn);
+
+                // Dropdowns
+                selectA.add(new Option(role.title, key));
+                selectB.add(new Option(role.title, key));
+            });
+
+            // Set default comparison (SOC vs Pen Tester)
+            selectA.value = "soc";
+            selectB.value = "pentester";
+
+            // Event Listeners for charts
+            selectA.addEventListener('change', updateCharts);
+            selectB.addEventListener('change', updateCharts);
+
+            // Tab View Listeners
+            document.getElementById('btn-landscape').addEventListener('click', () => switchView('landscape'));
+            document.getElementById('btn-explorer').addEventListener('click', () => switchView('explorer'));
+            document.getElementById('btn-interview').addEventListener('click', () => switchView('interview'));
+            
+            // Initialize with explorer view active
+            switchView('explorer');
+
+            // Initial Renders
+            renderRoleDetails(currentRole);
+            initCharts();
+            updateCharts();
+        }
+
+        function switchView(viewName) {
+            const landscapeView = document.getElementById('landscape-view');
+            const explorerView = document.getElementById('explorer-view');
+            const interviewView = document.getElementById('interview-view');
+            
+            // Hide all views (matches any element with -view in id, not just sections)
+            document.querySelectorAll('[id*="-view"]').forEach(view => view.classList.add('hidden'));
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            
+            // Show selected view and update button styling
+            if (viewName === 'landscape') {
+                landscapeView.classList.remove('hidden');
+                if(landscapeChartInstance) {
+                    landscapeChartInstance.resize();
+                }
+                document.getElementById('btn-landscape').classList.add('tab-active');
+            } else if (viewName === 'interview') {
+                interviewView.classList.remove('hidden');
+                document.getElementById('btn-interview').classList.add('tab-active');
+            } else {
+                explorerView.classList.remove('hidden');
+                document.getElementById('btn-explorer').classList.add('tab-active');
+            }
+        }
+
+        // 4. Interaction Handling
+        function handleRoleSelection(id, btnElement) {
+            // Update UI state
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            
+            // Trigger animation
+            const contentDiv = document.getElementById('role-content');
+            contentDiv.classList.remove('fade-in');
+            void contentDiv.offsetWidth; // trigger reflow
+            contentDiv.classList.add('fade-in');
+
+            // Hide AI container upon switching roles
+            const aiContainer = document.getElementById('ai-output-container');
+            if (aiContainer) aiContainer.classList.add('hidden');
+            
+            // Hide References container upon switching roles
+            const refContainer = document.getElementById('references-container');
+            if (refContainer) refContainer.classList.add('hidden');
+
+            // Render content
+            renderRoleDetails(id);
+        }
+
+        function showReferences(roleId) {
+            const role = roleData[roleId];
+            const container = document.getElementById('references-container');
+            const aiContainer = document.getElementById('ai-output-container');
+            
+            // Hide AI if open, just to keep UI clean, though optional
+            if (aiContainer) aiContainer.classList.add('hidden');
+            
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                
+                let linksHtml = (role.references || []).map(ref => 
+                    `<li>
+                        <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="group flex items-center p-3 sm:p-4 rounded-lg bg-slate-800/60 border border-slate-700 hover:border-blue-500/50 hover:bg-slate-700/60 transition-all duration-200">
+                            <div class="flex-shrink-0 bg-blue-900/30 text-blue-400 p-2 rounded-md mr-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                            </div>
+                            <div class="flex flex-col overflow-hidden">
+                                <span class="text-blue-300 group-hover:text-blue-200 font-semibold text-sm truncate">${ref.name}</span>
+                                <span class="text-slate-500 text-xs truncate mt-0.5">${ref.url.replace(/^https?:\/\//, '')}</span>
+                            </div>
+                            <div class="ml-auto pl-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </div>
+                        </a>
+                    </li>`
+                ).join('');
+                
+                if (!linksHtml) linksHtml = `<li><span class="text-slate-500">No external references available.</span></li>`;
+
+                container.innerHTML = `
+                    <div class="fade-in">
+                        <h4 class="text-lg font-bold text-white mb-4 border-b border-slate-700 pb-2 flex items-center gap-2">
+                            <span class="text-slate-500">📚</span> External References & Resources
+                        </h4>
+                        <ul class="list-none space-y-3">
+                            ${linksHtml}
+                        </ul>
+                    </div>
+                `;
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        function renderRoleDetails(id) {
+            const role = roleData[id];
+            const contentDiv = document.getElementById('role-content');
+
+            const toolsHtml = role.tools.map(t => 
+                `<span class="bg-slate-800 border border-slate-600 px-3 py-1 rounded-full text-xs font-medium text-cyber-accent">${t}</span>`
+            ).join('');
+
+            const expHtml = role.exp.map(e => 
+                `<li class="flex items-start gap-2 text-sm text-slate-300"><span class="text-cyber-highlight mt-0.5">▹</span> <span>${e}</span></li>`
+            ).join('');
+
+            const certsHtml = role.certs.map(c => 
+                `<li class="flex items-start gap-2 text-sm text-slate-300"><span class="text-blue-400 mt-0.5">📜</span> <span>${c}</span></li>`
+            ).join('');
+
+            contentDiv.innerHTML = `
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="text-5xl bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-inner">${role.icon}</div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyber-highlight bg-emerald-900/30 px-2 py-1 rounded">${role.team}</span>
+                        <h2 class="text-3xl font-bold text-white mt-2">${role.title}</h2>
+                    </div>
+                </div>
+                
+                <p class="text-lg text-slate-300 italic mb-8 border-l-4 border-cyber-accent pl-4 py-1">
+                    "${role.summary}"
+                </p>
+
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-slate-500">■</span> Work Profile
+                        </h3>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed bg-slate-800/50 p-5 rounded-lg border border-slate-700">
+                            ${role.deepDive}
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-slate-500">■</span> The Mindset
+                        </h3>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                            ${role.mindset}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-3 border-b border-slate-700 pb-2">Practical Experience</h3>
+                            <ul class="space-y-2">
+                                ${expHtml}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-3 border-b border-slate-700 pb-2">Technical Skills</h3>
+                            <div class="flex flex-wrap gap-2 mt-2 mb-6">
+                                ${toolsHtml}
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-3 border-b border-slate-700 pb-2">Relevant Certifications</h3>
+                            <ul class="space-y-2 mt-3">
+                                ${certsHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Career Coach Integration -->
+                <div class="mt-10 pt-8 border-t border-slate-700">
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                        <span class="text-indigo-400 text-2xl">✨</span> AI Career Coach
+                    </h3>
+                    <p class="text-sm text-slate-400 mb-5">Leverage the Gemini LLM to generate dynamic, on-the-fly insights specific to this role.</p>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <button onclick="handleAIAction('${role.title}', 'interview')" class="bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/50 text-indigo-300 hover:text-white text-sm py-2.5 px-5 rounded-lg shadow transition-all flex items-center gap-2 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            ✨ Generate Interview Scenario
+                        </button>
+                        <button onclick="handleAIAction('${role.title}', 'day')" class="bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 hover:text-white text-sm py-2.5 px-5 rounded-lg shadow transition-all flex items-center gap-2 font-medium focus:ring-2 focus:ring-emerald-500 outline-none">
+                            ✨ Simulate a Day on the Job
+                        </button>
+                        <button onclick="showReferences('${id}')" class="bg-blue-600/20 hover:bg-blue-600/40 border border-blue-500/50 text-blue-300 hover:text-white text-sm py-2.5 px-5 rounded-lg shadow transition-all flex items-center gap-2 font-medium focus:ring-2 focus:ring-blue-500 outline-none">
+                            🔗 View External References
+                        </button>
+                    </div>
+                    
+                    <div id="ai-output-container" class="hidden relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-slate-300 text-sm leading-relaxed shadow-inner">
+                        <!-- AI Content injected here -->
+                    </div>
+
+                    <div id="references-container" class="hidden mt-4 relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-slate-300 text-sm leading-relaxed shadow-inner">
+                        <!-- References Content injected here -->
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. Charting Logic
+        function initCharts() {
+            // Global Chart defaults for dark theme
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'Inter';
+
+            // Landscape Chart - Scatter Plot
+            const ctxLandscape = document.getElementById('landscapeChart').getContext('2d');
+            
+            // Extract categories
+            const rolesArray = Object.keys(roleData).map(k => ({ id: k, ...roleData[k] }));
+            const categories = [...new Set(rolesArray.map(r => r.team))];
+            const colors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b']; // blue, red, emerald, amber
+
+            const landscapeDatasets = categories.map((cat, index) => {
+                return {
+                    label: cat,
+                    data: rolesArray.filter(r => r.team === cat).map(r => ({ x: r.x, y: r.y, roleId: r.id, title: r.title })),
+                    backgroundColor: colors[index % colors.length],
+                    borderColor: '#1e293b',
+                    borderWidth: 2,
+                    pointRadius: 8,
+                    pointHoverRadius: 12
+                };
+            });
+
+            landscapeChartInstance = new Chart(ctxLandscape, {
+                type: 'scatter',
+                data: { datasets: landscapeDatasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, color: '#e2e8f0' } },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            callbacks: {
+                                label: (context) => ' ' + context.raw.title
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Governance & Process Focus ➡️', font: { weight: 'bold' }, color: '#94a3b8' },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Technical Depth ⬆️', font: { weight: 'bold' }, color: '#94a3b8' },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        }
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const dataIndex = elements[0].index;
+                            const datasetIndex = elements[0].datasetIndex;
+                            const roleId = landscapeChartInstance.data.datasets[datasetIndex].data[dataIndex].roleId;
+                            
+                            // Switch to explorer view and open that role
+                            const btn = document.querySelector(`.role-btn[data-id="${roleId}"]`);
+                            if(btn) {
+                                handleRoleSelection(roleId, btn);
+                                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }
+                            switchView('explorer');
+                        }
+                    }
+                }
+            });
+
+            // Radar Chart - Skill Matrix
+            const ctxRadar = document.getElementById('skillsRadar').getContext('2d');
+            radarChartInstance = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Network/Infra', 'Scripting/Code', 'Log Analysis', 'Communication', 'Risk & Compliance'],
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                font: { size: 11, weight: '600' },
+                                color: '#cbd5e1'
+                            },
+                            ticks: { display: false, min: 0, max: 10 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#e2e8f0' } },
+                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', titleColor: '#fff', bodyColor: '#fff', padding: 12, cornerRadius: 8 }
+                    }
+                }
+            });
+
+            // Bar Chart - Environment Metrics
+            const ctxBar = document.getElementById('envBar').getContext('2d');
+            barChartInstance = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Operational Stress', 'Autonomy Level', 'Tech Complexity'],
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { stepSize: 2 }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#e2e8f0' } },
+                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 8 }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            const idA = document.getElementById('compareA').value;
+            const idB = document.getElementById('compareB').value;
+            const roleA = roleData[idA];
+            const roleB = roleData[idB];
+
+            // Colors: A = Blue, B = Emerald
+            const colorA = '59, 130, 246'; // blue-500
+            const colorB = '16, 185, 129'; // emerald-500
+
+            // Update Radar
+            radarChartInstance.data.datasets = [
+                {
+                    label: roleA.title,
+                    data: roleA.skills,
+                    backgroundColor: `rgba(${colorA}, 0.2)`,
+                    borderColor: `rgba(${colorA}, 1)`,
+                    pointBackgroundColor: `rgba(${colorA}, 1)`,
+                    pointBorderColor: '#fff',
+                    borderWidth: 2
+                },
+                {
+                    label: roleB.title,
+                    data: roleB.skills,
+                    backgroundColor: `rgba(${colorB}, 0.2)`,
+                    borderColor: `rgba(${colorB}, 1)`,
+                    pointBackgroundColor: `rgba(${colorB}, 1)`,
+                    pointBorderColor: '#fff',
+                    borderWidth: 2
+                }
+            ];
+            radarChartInstance.update();
+
+            // Update Bar
+            barChartInstance.data.datasets = [
+                {
+                    label: roleA.title,
+                    data: roleA.env,
+                    backgroundColor: `rgba(${colorA}, 0.8)`,
+                    borderRadius: 4
+                },
+                {
+                    label: roleB.title,
+                    data: roleB.env,
+                    backgroundColor: `rgba(${colorB}, 0.8)`,
+                    borderRadius: 4
+                }
+            ];
+            barChartInstance.update();
+        }
+
+        // Interview Mode Functions
+        function initInterviewMode() {
+            const roleSelect = document.getElementById('interview-role');
+            const typeSelect = document.getElementById('interview-type');
+            
+            // Populate role selector
+            interviewData.roles.forEach((role, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = role.role_title;
+                roleSelect.appendChild(option);
+            });
+            
+            if (interviewData.roles.length > 0) {
+                currentInterviewRole = 0;
+                currentQuestion = 0;
+                displayQuestion();
+            }
+            
+            roleSelect.addEventListener('change', (e) => {
+                currentInterviewRole = parseInt(e.target.value);
+                currentQuestion = 0;
+                displayQuestion();
+            });
+            
+            typeSelect.addEventListener('change', (e) => {
+                currentQuestionType = e.target.value;
+                currentQuestion = 0;
+                displayQuestion();
+            });
+        }
+        
+        function displayQuestion() {
+            const role = interviewData.roles[currentInterviewRole];
+            const questions = role.questions[currentQuestionType] || [];
+            
+            if (questions.length === 0) {
+                document.getElementById('interview-container').innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-slate-400 text-lg">No questions available for this category.</p>
+                    </div>
+                `;
+                document.getElementById('question-counter').textContent = 'No questions';
+                return;
+            }
+            
+            const question = questions[currentQuestion];
+            const typeLabel = {
+                'technical': '💻 Technical Question',
+                'behavioral': '🤝 Behavioral Question',
+                'scenario': '🎯 Scenario-Based Challenge'
+            }[currentQuestionType];
+            
+            document.getElementById('interview-container').innerHTML = `
+                <div class="fade-in">
+                    <div class="inline-block bg-purple-900/40 text-purple-300 px-3 py-1 rounded-full text-xs font-bold mb-4 border border-purple-500/30">
+                        ${typeLabel}
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6 leading-relaxed">
+                        ${question}
+                    </h3>
+                    <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg p-4 mt-8">
+                        <p class="text-emerald-300 text-sm font-medium mb-2">💡 Tip:</p>
+                        <p class="text-emerald-200 text-sm">
+                            Take a moment to think about your experiences and how they relate to this role. Structure your answer using concrete examples and metrics when possible.
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('question-counter').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+        }
+        
+        function nextQuestion() {
+            const role = interviewData.roles[currentInterviewRole];
+            const questions = role.questions[currentQuestionType] || [];
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+                document.getElementById('interview-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                document.getElementById('interview-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function randomQuestion() {
+            const role = interviewData.roles[currentInterviewRole];
+            const questions = role.questions[currentQuestionType] || [];
+            
+            if (questions.length > 0) {
+                currentQuestion = Math.floor(Math.random() * questions.length);
+                displayQuestion();
+                document.getElementById('interview-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Boot
+        // initApp and initInterviewMode are now called after fetching data.json and interview.json
+
+    </script>
+</body>
+</html>

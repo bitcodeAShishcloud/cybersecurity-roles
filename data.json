@@ -1,0 +1,1253 @@
+{
+    "soc": {
+        "title": "SOC Analyst",
+        "icon": "\ud83d\udc41\ufe0f",
+        "team": "Defense & Operations",
+        "summary": "The frontline eyes on glass, continuously monitoring and triaging alerts.",
+        "deepDive": "The frontline eyes on glass. SOC (Security Operations Center) Analysts continuously monitor networks and systems for malicious activity, triage security alerts from SIEM tools, and perform initial incident investigations to determine if an alert is a false positive or a real threat.",
+        "mindset": "Alert and detail-oriented. Must synthesize raw logs quickly to spot the needle in the haystack without burning out.",
+        "tools": [
+            "SIEM (Splunk, Sentinel, ELK)",
+            "Log Analysis",
+            "Network Protocols (TCP/IP)",
+            "Intrusion Detection (IDS/IPS)",
+            "Basic Threat Intelligence"
+        ],
+        "certs": [
+            "CompTIA Security+",
+            "CompTIA CySA+",
+            "BTL1 (Blue Team Level 1)",
+            "Cisco CyberOps Associate"
+        ],
+        "exp": [
+            "Setting up a home lab with Elastic Security or Splunk Free",
+            "Practicing on TryHackMe (SOC Paths)",
+            "Analyzing PCAP files with Wireshark"
+        ],
+        "skills": [
+            7,
+            4,
+            8,
+            9,
+            3
+        ],
+        "env": [
+            8,
+            3,
+            5
+        ],
+        "x": 4,
+        "y": 7,
+        "references": [
+            {
+                "name": "CompTIA Security+ Certification",
+                "url": "https://www.comptia.org/certifications/security"
+            },
+            {
+                "name": "TryHackMe - SOC Level 1 Path",
+                "url": "https://tryhackme.com/path/outline/soclevel1"
+            },
+            {
+                "name": "BTL1 (Blue Team Level 1)",
+                "url": "https://securityblue.team/blue-team-level-1/"
+            }
+        ],
+        "interviewQuestions": [
+            "What does EDR stand for, and what is its main function?",
+            "What is a brute-force attack, and what controls can mitigate it?",
+            "What is the CIA Triad in cybersecurity?",
+            "What are some common ports associated with HTTP, HTTPS, FTP, SSH, and SMTP?",
+            "What is a firewall, and how does it differ from a proxy server?",
+            "What is a VPN, and what is its primary security function?",
+            "What is the purpose of a honeypot in a security operations context?",
+            "What is OSINT, and how can it be used in threat hunting?",
+            "What is a SYN flood attack, and how does it relate to DoS/DDoS attacks?",
+            "What is packet analysis, and what tool would you use for it?",
+            "What is a command and control (C2 or C&C) server in the context of malware?",
+            "What is the difference between vulnerability scanning and penetration testing?",
+            "technical person. How did you ensure they understood?",
+            "what did you do to correct it?",
+            "overlooked. What was the outcome?",
+            "task. How did you go about it?",
+            "decide what to tackle first?",
+            "How did you ensure everyone's needs were met?",
+            "new security policy? How did you handle it?",
+            "respond and improve?",
+            "information. What was the result?",
+            "factors would you consider before escalating this as a potential incident?",
+            "assuming remote access is possible?",
+            "endpoint protection solution. What could this mean, and what would you do?",
+            "to a suspicious website. What is your response plan?",
+            "conditions would trigger the alert?",
+            "security posture. How would you approach preparing and delivering this briefing?",
+            "critical production web server. Which one would you prioritize and why?",
+            "What key steps and information should be included?",
+            "disable security software. How would you respond?",
+            "management on the risk of delaying the patch?",
+            "breach. What would be your role, and what actions would you simulate taking?",
+            "data privacy policies?",
+            "administrator. What is your course of action?",
+            "application. What questions would you ask before approving this request?",
+            "criteria would you use to make your recommendation?",
+            "notification was approved by mistake. What immediate actions should be taken?",
+            "potential security incident?",
+            "such an environment?",
+            "coordinate a response?",
+            "might this still be a cause for concern?",
+            "leadership team. What key points would you include in your summary?",
+            "you mentor them to improve their skills?",
+            "you work to improve the signal-to-noise ratio?",
+            "What sources would you use, and how would you structure your findings?",
+            "network. What are the security risks, and how would you advise them?",
+            "an external IP. What would you look for to determine if it's malicious?",
+            "working. How would you balance security requirements with business needs?",
+            "factors would you consider?",
+            "the user. What is your immediate response?"
+        ]
+    },
+    "ir": {
+        "title": "Incident Response Analyst (Jr)",
+        "icon": "\ud83d\ude92",
+        "team": "Defense & Operations",
+        "summary": "The firefighters responding actively to confirmed security breaches.",
+        "deepDive": "When a breach occurs, they are the firefighters. They identify the scope of an attack, contain the threat to prevent further damage, eradicate the attacker's presence, and help recover systems securely. They document the entire process meticulously.",
+        "mindset": "Calm under pressure and highly methodical. You must precisely document evidence while stopping active adversaries.",
+        "tools": [
+            "Digital Forensics basics",
+            "Malware containment",
+            "System internals (Windows/Linux)",
+            "Scripting (Python/PowerShell)",
+            "Root Cause Analysis"
+        ],
+        "certs": [
+            "GCIH",
+            "CompTIA CySA+",
+            "EC-Council ECIH"
+        ],
+        "exp": [
+            "Participating in tabletop exercises",
+            "Analyzing memory dumps with Volatility",
+            "Playing Blue Team CTFs"
+        ],
+        "skills": [
+            8,
+            5,
+            9,
+            8,
+            4
+        ],
+        "env": [
+            10,
+            5,
+            7
+        ],
+        "x": 5,
+        "y": 8,
+        "references": [
+            {
+                "name": "SANS GIAC Incident Handler (GCIH)",
+                "url": "https://www.giac.org/certifications/certified-incident-handler-gcih/"
+            },
+            {
+                "name": "Volatility Foundation - Memory Forensics",
+                "url": "https://volatilityfoundation.org/"
+            },
+            {
+                "name": "TryHackMe - Incident Response Path",
+                "url": "https://tryhackme.com/path/outline/incidentresponse"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Incident Response Analyst (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Incident Response Analyst (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Incident Response Analyst (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "endpoint": {
+        "title": "Endpoint Security Analyst",
+        "icon": "\ud83d\udcbb",
+        "team": "Defense & Operations",
+        "summary": "Guarding target devices, laptops, and servers against localized threats.",
+        "deepDive": "Focuses specifically on securing user devices (laptops, phones, servers). They manage and tune Endpoint Detection and Response (EDR) solutions, investigate alerts originating from endpoints, and ensure antivirus and device policies are enforced.",
+        "mindset": "Rigorous and consistent. Managing endpoints means minor misconfigurations have massive blast radii.",
+        "tools": [
+            "EDR Tools (CrowdStrike, Defender for Endpoint)",
+            "OS Internals (Registry, Daemons)",
+            "Policy configuration",
+            "Malware behavior analysis"
+        ],
+        "certs": [
+            "Microsoft SC-200",
+            "CompTIA Security+"
+        ],
+        "exp": [
+            "Deploying open-source EDR like Wazuh",
+            "Writing custom detection rules for specific endpoint behaviors"
+        ],
+        "skills": [
+            6,
+            5,
+            9,
+            9,
+            3
+        ],
+        "env": [
+            7,
+            6,
+            6
+        ],
+        "x": 4,
+        "y": 7.5,
+        "references": [
+            {
+                "name": "Microsoft SC-200 (Security Operations Analyst)",
+                "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/"
+            },
+            {
+                "name": "Wazuh Open Source EDR",
+                "url": "https://wazuh.com/"
+            },
+            {
+                "name": "CrowdStrike Cybersecurity 101",
+                "url": "https://www.crowdstrike.com/cybersecurity-101/"
+            }
+        ],
+        "interviewQuestions": [
+            "What is the difference between a stateful and a stateless firewall?",
+            "What is NAT (Network Address Translation), and what are its security implications?",
+            "What is a VLAN, and how does it enhance network security?",
+            "What is the purpose of Access Control Lists (ACLs) on a router or switch?",
+            "What is a VPN concentrator, and how does it work?",
+            "What are the main differences between IPSec and SSL/TLS VPNs?",
+            "What is a proxy server, and what security functions can it provide?",
+            "What is DNSSEC, and why is it important for network security?",
+            "What is BGP hijacking, and what are some mitigation techniques?",
+            "What is the OSI model, and briefly describe the function of each layer?",
+            "What is the difference between TCP and UDP?",
+            "What is ARP poisoning, and how can it be prevented?",
+            "What is STP (Spanning Tree Protocol), and what security risks does it pose?",
+            "What is DHCP snooping, and how does it protect against rogue DHCP servers?",
+            "What is port security on a switch, and how is it configured?",
+            "What is an Intrusion Prevention System (IPS), and how does it differ from an IDS?",
+            "What is a SYN flood attack, and how can a firewall or other device mitigate it?",
+            "What is TLS, and what does it protect against?",
+            "untrusted network?",
+            "What is a bastion host?",
+            "What is the principle of defense-in-depth as it applies to network security?",
+            "What is a circuit-level gateway?",
+            "What is an application-level gateway (proxy firewall)?",
+            "What is a reverse proxy, and what are its benefits?",
+            "What is the difference between a transparent and an inline firewall deployment?",
+            "What is an RFC, and name one relevant to network security (e.g., RFC 2828)?",
+            "What is RADIUS, and how does it relate to TACACS+?",
+            "What is the difference between RADIUS and TACACS+?",
+            "What is 802.1X, and how does it provide network access control?",
+            "What is a wireless intrusion detection/prevention system (WIDS/WIPS)?",
+            "What are the security risks associated with WPS (Wi-Fi Protected Setup)?",
+            "What is MAC filtering, and what are its limitations as a security control?",
+            "What is SSID cloaking, and is it considered a strong security measure?",
+            "What is the difference between WEP, WPA, and WPA2/WPA3 encryption protocols?",
+            "What is a rogue access point, and how can it be detected?",
+            "What is an evil twin attack?",
+            "What is a honeynet?",
+            "What is a network tap, and how is it used for monitoring?",
+            "What is NetFlow/IPFIX, and how is it used in security monitoring?",
+            "What is SNMP, and what are its security vulnerabilities?",
+            "What is LLDP, and what security risks does it pose?",
+            "What is rate limiting, and how is it used in network defense?",
+            "What is a fail-close vs. fail-open security control?",
+            "What is a choke point in network design?",
+            "What is the principle of least functionality?",
+            "What is a screened subnet firewall architecture?",
+            "What is a dual-homed host?",
+            "What is a single-homed host?",
+            "What is a modular firewall architecture?",
+            "What is a security zone in network design?"
+        ]
+    },
+    "sec-support": {
+        "title": "Security Support Engineer",
+        "icon": "\ud83d\udd27",
+        "team": "Defense & Operations",
+        "summary": "Maintaining the health and resolving access issues for security infrastructure.",
+        "deepDive": "Maintains the health of security infrastructure. They troubleshoot issues with firewalls, proxies, and security software, handle user access issues, and ensure security tools are patched and functioning correctly.",
+        "mindset": "Helpful and diagnostic. Focuses on unblocking regular users while preserving the security posture.",
+        "tools": [
+            "Helpdesk/Ticketing systems",
+            "Firewall administration (basic)",
+            "Troubleshooting OS/Network issues",
+            "Customer service"
+        ],
+        "certs": [
+            "CompTIA Network+",
+            "CompTIA Security+",
+            "ITIL Foundation"
+        ],
+        "exp": [
+            "Working in IT Helpdesk or Sysadmin roles",
+            "Configuring pfSense or Pi-hole in a home lab"
+        ],
+        "skills": [
+            7,
+            4,
+            6,
+            8,
+            3
+        ],
+        "env": [
+            6,
+            4,
+            4
+        ],
+        "x": 4.5,
+        "y": 6,
+        "references": [
+            {
+                "name": "CompTIA Network+",
+                "url": "https://www.comptia.org/certifications/network"
+            },
+            {
+                "name": "pfSense Firewall Community",
+                "url": "https://www.pfsense.org/"
+            },
+            {
+                "name": "ITIL Foundation Verification",
+                "url": "https://www.axelos.com/certifications/itil-service-management/itil-4-foundation"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Security Support Engineer?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Security Support Engineer?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Security Support Engineer?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "cyber-tech": {
+        "title": "Cybersecurity Technician",
+        "icon": "\ud83e\uddf0",
+        "team": "Defense & Operations",
+        "summary": "Entry-level operational role focusing on basic maintenance and task execution.",
+        "deepDive": "An entry-level role often focused on implementing technical controls, performing routine maintenance on security systems, running basic vulnerability scans, and assisting senior analysts with data collection.",
+        "mindset": "Eager to learn and systematic. Focused on learning the ropes and doing structural groundwork.",
+        "tools": [
+            "Basic Networking",
+            "System Administration",
+            "Running automated tools (Nessus, Nmap)"
+        ],
+        "certs": [
+            "CompTIA Security+",
+            "CompTIA Network+"
+        ],
+        "exp": [
+            "Setting up virtual machines",
+            "Practicing command-line navigation in Linux and Windows"
+        ],
+        "skills": [
+            6,
+            3,
+            5,
+            7,
+            2
+        ],
+        "env": [
+            4,
+            3,
+            4
+        ],
+        "x": 3,
+        "y": 5,
+        "references": [
+            {
+                "name": "Nessus Vulnerability Scanner",
+                "url": "https://www.tenable.com/products/nessus"
+            },
+            {
+                "name": "Nmap Network Mapper Network Discovery",
+                "url": "https://nmap.org/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Cybersecurity Technician?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Cybersecurity Technician?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Cybersecurity Technician?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "sec-analyst": {
+        "title": "Security Analyst",
+        "icon": "\ud83d\udd0d",
+        "team": "Defense & Operations",
+        "summary": "A broad defender focusing on policy, risk, and security administration.",
+        "deepDive": "A broad title. Often similar to a SOC Analyst but may have wider responsibilities including reviewing security policies, assessing general risks, managing access controls, and generating security reports for management.",
+        "mindset": "Organized, broad-focused, and highly communicative with cross-functional teams.",
+        "tools": [
+            "Risk Assessment basics",
+            "Security tool management",
+            "Reporting and documentation",
+            "General IT security principles"
+        ],
+        "certs": [
+            "CompTIA Security+",
+            "SSCP"
+        ],
+        "exp": [
+            "General IT experience",
+            "Writing basic security policy drafts for mock scenarios"
+        ],
+        "skills": [
+            6,
+            4,
+            6,
+            7,
+            5
+        ],
+        "env": [
+            5,
+            4,
+            4
+        ],
+        "x": 5.5,
+        "y": 6.5,
+        "references": [
+            {
+                "name": "ISC2 Systems Security Certified Practitioner (SSCP)",
+                "url": "https://www.isc2.org/Certifications/SSCP"
+            },
+            {
+                "name": "NIST Cybersecurity Framework",
+                "url": "https://www.nist.gov/cyberframework"
+            }
+        ],
+        "interviewQuestions": [
+            "What does EDR stand for, and what is its main function?",
+            "What is a brute-force attack, and what controls can mitigate it?",
+            "What is the CIA Triad in cybersecurity?",
+            "What are some common ports associated with HTTP, HTTPS, FTP, SSH, and SMTP?",
+            "What is a firewall, and how does it differ from a proxy server?",
+            "What is a VPN, and what is its primary security function?",
+            "What is the purpose of a honeypot in a security operations context?",
+            "What is OSINT, and how can it be used in threat hunting?",
+            "What is a SYN flood attack, and how does it relate to DoS/DDoS attacks?",
+            "What is packet analysis, and what tool would you use for it?",
+            "What is a command and control (C2 or C&C) server in the context of malware?",
+            "What is the difference between vulnerability scanning and penetration testing?",
+            "technical person. How did you ensure they understood?",
+            "what did you do to correct it?",
+            "overlooked. What was the outcome?",
+            "task. How did you go about it?",
+            "decide what to tackle first?",
+            "How did you ensure everyone's needs were met?",
+            "new security policy? How did you handle it?",
+            "respond and improve?",
+            "information. What was the result?",
+            "factors would you consider before escalating this as a potential incident?",
+            "assuming remote access is possible?",
+            "endpoint protection solution. What could this mean, and what would you do?",
+            "to a suspicious website. What is your response plan?",
+            "conditions would trigger the alert?",
+            "security posture. How would you approach preparing and delivering this briefing?",
+            "critical production web server. Which one would you prioritize and why?",
+            "What key steps and information should be included?",
+            "disable security software. How would you respond?",
+            "management on the risk of delaying the patch?",
+            "breach. What would be your role, and what actions would you simulate taking?",
+            "data privacy policies?",
+            "administrator. What is your course of action?",
+            "application. What questions would you ask before approving this request?",
+            "criteria would you use to make your recommendation?",
+            "notification was approved by mistake. What immediate actions should be taken?",
+            "potential security incident?",
+            "such an environment?",
+            "coordinate a response?",
+            "might this still be a cause for concern?",
+            "leadership team. What key points would you include in your summary?",
+            "you mentor them to improve their skills?",
+            "you work to improve the signal-to-noise ratio?",
+            "What sources would you use, and how would you structure your findings?",
+            "network. What are the security risks, and how would you advise them?",
+            "an external IP. What would you look for to determine if it's malicious?",
+            "working. How would you balance security requirements with business needs?",
+            "factors would you consider?",
+            "the user. What is your immediate response?"
+        ]
+    },
+    "infosec-analyst": {
+        "title": "Information Security Analyst",
+        "icon": "\ud83d\udccb",
+        "team": "Defense & Operations",
+        "summary": "Broad defenders focusing on policy, audits, and user awareness.",
+        "deepDive": "Often used interchangeably with Security Analyst, but leans towards the protection of information assets (data) rather than just technical infrastructure. Involves data classification, DLP (Data Loss Prevention) monitoring, and ensuring confidentiality.",
+        "mindset": "Communicative, business-aligned, and educational. You have to translate technical risks into business language for executives.",
+        "tools": [
+            "Data Loss Prevention (DLP)",
+            "Access Control management",
+            "Security Auditing basics",
+            "Communication skills"
+        ],
+        "certs": [
+            "CompTIA Security+",
+            "CISM (for seniors, good to aim for)"
+        ],
+        "exp": [
+            "Managing user permissions in Active Directory",
+            "Implementing file encryption protocols"
+        ],
+        "skills": [
+            6,
+            3,
+            6,
+            6,
+            6
+        ],
+        "env": [
+            4,
+            6,
+            3
+        ],
+        "x": 6,
+        "y": 6,
+        "references": [
+            {
+                "name": "ISACA Certified Information Security Manager (CISM)",
+                "url": "https://www.isaca.org/credentialing/cism"
+            },
+            {
+                "name": "Active Directory Security Best Practices",
+                "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+            }
+        ],
+        "interviewQuestions": [
+            "Cloud Security Specialist - Alaska - Indeed.com https://www.indeed.com/viewjob?"
+        ]
+    },
+    "pentester": {
+        "title": "Penetration Tester (Jr)",
+        "icon": "\u2694\ufe0f",
+        "team": "Offense & Assessment",
+        "summary": "Ethical hackers hired to find vulnerabilities before the bad guys do.",
+        "deepDive": "Ethical hackers hired to find vulnerabilities before the bad guys do. They simulate cyberattacks against networks, applications, or physical facilities, exploit weaknesses to prove impact, and write detailed reports on how to fix them.",
+        "mindset": "Creative, persistent, and slightly devious. You have to think like a criminal but act with absolute professional integrity.",
+        "tools": [
+            "Kali Linux",
+            "Exploitation frameworks (Metasploit)",
+            "Web App testing (Burp Suite)",
+            "Scripting (Python, Bash)",
+            "Networking deep dive"
+        ],
+        "certs": [
+            "eJPT",
+            "OSCP (Gold Standard)",
+            "CompTIA PenTest+"
+        ],
+        "exp": [
+            "HackTheBox, TryHackMe, VulnHub",
+            "Bug bounty programs (HackerOne)",
+            "Writing custom exploitation scripts"
+        ],
+        "skills": [
+            8,
+            8,
+            8,
+            9,
+            2
+        ],
+        "env": [
+            6,
+            7,
+            8
+        ],
+        "x": 2,
+        "y": 9.5,
+        "references": [
+            {
+                "name": "OffSec Certified Professional (OSCP)",
+                "url": "https://www.offsec.com/courses/pen-200/"
+            },
+            {
+                "name": "HackTheBox Penetration Testing Labs",
+                "url": "https://www.hackthebox.com/"
+            },
+            {
+                "name": "INE Security eJPT",
+                "url": "https://ine.com/learning/certifications/internal/elearnsecurity-junior-penetration-tester-v2"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Penetration Tester (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Penetration Tester (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Penetration Tester (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "vuln-analyst": {
+        "title": "Vulnerability Analyst",
+        "icon": "\ud83c\udfaf",
+        "team": "Offense & Assessment",
+        "summary": "Focuses on identifying, prioritizing, and managing vulnerabilities continuously.",
+        "deepDive": "Focuses on identifying and managing vulnerabilities continuously. They run scanning tools, interpret the results, prioritize flaws based on risk, and coordinate with IT teams to ensure patches are applied.",
+        "mindset": "Analytical and organizational. Fighting a never-ending war of attrition against outdated software.",
+        "tools": [
+            "Vulnerability Scanners (Nessus, Qualys)",
+            "CVSS Scoring",
+            "Patch management processes",
+            "Risk prioritization"
+        ],
+        "certs": [
+            "CompTIA CySA+",
+            "Vendor specific scanner certs"
+        ],
+        "exp": [
+            "Running OpenVAS against a home lab environment",
+            "Researching CVEs and explaining their impact"
+        ],
+        "skills": [
+            7,
+            4,
+            6,
+            9,
+            4
+        ],
+        "env": [
+            5,
+            5,
+            5
+        ],
+        "x": 4.5,
+        "y": 7,
+        "references": [
+            {
+                "name": "CVSS Scoring Calculator",
+                "url": "https://www.first.org/cvss/calculator/3.1"
+            },
+            {
+                "name": "Qualys Community Base",
+                "url": "https://community.qualys.com/"
+            },
+            {
+                "name": "CompTIA CySA+",
+                "url": "https://www.comptia.org/certifications/cybersecurity-analyst"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Vulnerability Analyst?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Vulnerability Analyst?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Vulnerability Analyst?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "malware": {
+        "title": "Malware Analyst (Jr)",
+        "icon": "\ud83e\udda0",
+        "team": "Offense & Assessment",
+        "summary": "Reverse engineers malicious software to understand its inner workings.",
+        "deepDive": "Reverse engineers malicious software to understand how it works, what it does, and who might have created it. They use controlled environments to safely detonate malware and analyze its code to build defenses.",
+        "mindset": "Deeply technical and immensely patient. Assembly code reverse engineering is basically a giant, dangerous puzzle.",
+        "tools": [
+            "Reverse Engineering (Ghidra, IDA Pro)",
+            "Assembly Language (x86/x64)",
+            "C/C++",
+            "Dynamic analysis (Sandboxing)"
+        ],
+        "certs": [
+            "GREM",
+            "eJPT (as a stepping stone)"
+        ],
+        "exp": [
+            "Analyzing known malware samples in a secure VM (Cuckoo Sandbox)",
+            "Solving reverse engineering challenges"
+        ],
+        "skills": [
+            6,
+            9,
+            10,
+            7,
+            1
+        ],
+        "env": [
+            5,
+            8,
+            10
+        ],
+        "x": 1.5,
+        "y": 9,
+        "references": [
+            {
+                "name": "Cuckoo Sandbox Malware Analysis",
+                "url": "https://cuckoosandbox.org/"
+            },
+            {
+                "name": "Ghidra Reverse Engineering Framework",
+                "url": "https://ghidra-sre.org/"
+            },
+            {
+                "name": "SANS GIAC Reverse Engineering Malware (GREM)",
+                "url": "https://www.giac.org/certifications/reverse-engineering-malware-grem/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Malware Analyst (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Malware Analyst (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Malware Analyst (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "threat-intel": {
+        "title": "Threat Intelligence Analyst (Jr)",
+        "icon": "\ud83d\udd75\ufe0f",
+        "team": "Offense & Assessment",
+        "summary": "Gathers and analyzes information about cyber threats and adversary groups.",
+        "deepDive": "Gathers and analyzes information about cyber threats and adversary groups. They track actor tactics, techniques, and procedures (TTPs), monitor the dark web, and provide actionable intelligence to defensive teams to preempt attacks.",
+        "mindset": "Inquisitive, analytical, and globally aware. You piece together puzzles from disparate pieces of global data.",
+        "tools": [
+            "OSINT",
+            "MITRE ATT&CK Framework",
+            "Data analysis and correlation",
+            "Report writing"
+        ],
+        "certs": [
+            "CTIA",
+            "FOR578"
+        ],
+        "exp": [
+            "Creating YARA rules",
+            "Writing a profile on a known APT group based on public reports"
+        ],
+        "skills": [
+            5,
+            4,
+            7,
+            8,
+            6
+        ],
+        "env": [
+            5,
+            7,
+            7
+        ],
+        "x": 6.5,
+        "y": 7.5,
+        "references": [
+            {
+                "name": "MITRE ATT&CK Framework",
+                "url": "https://attack.mitre.org/"
+            },
+            {
+                "name": "YARA Rules Documentation",
+                "url": "https://virustotal.github.io/yara/"
+            },
+            {
+                "name": "SANS FOR578 Cyber Threat Intelligence",
+                "url": "https://www.sans.org/cyber-security-courses/cyber-threat-intelligence/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Threat Intelligence Analyst (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Threat Intelligence Analyst (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Threat Intelligence Analyst (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "forensics": {
+        "title": "Digital Forensics Analyst (Jr)",
+        "icon": "\ud83d\udd2c",
+        "team": "Offense & Assessment",
+        "summary": "The CSIs of the cyber world recovering digital evidence.",
+        "deepDive": "The CSIs of the cyber world. They recover and investigate material found in digital devices, often for legal evidence. They analyze hard drives, memory, and network traffic to piece together how a breach occurred.",
+        "mindset": "Meticulous and legal-minded. Improper data handling can ruin a multi-million-dollar court case.",
+        "tools": [
+            "Forensic imaging tools (FTK, EnCase, Autopsy)",
+            "File system analysis",
+            "Memory forensics",
+            "Chain of custody procedures"
+        ],
+        "certs": [
+            "GCFA",
+            "CHFI"
+        ],
+        "exp": [
+            "Using Autopsy on dummy disk images",
+            "Recovering deleted files",
+            "Analyzing network PCAPs for exfiltrated data"
+        ],
+        "skills": [
+            5,
+            4,
+            9,
+            8,
+            5
+        ],
+        "env": [
+            6,
+            6,
+            8
+        ],
+        "x": 3.5,
+        "y": 8.5,
+        "references": [
+            {
+                "name": "Autopsy Digital Forensics",
+                "url": "https://www.sleuthkit.org/autopsy/"
+            },
+            {
+                "name": "SANS GIAC Certified Forensic Analyst (GCFA)",
+                "url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/"
+            },
+            {
+                "name": "EC-Council CHFI",
+                "url": "https://www.eccouncil.org/programs/computer-hacking-forensic-investigator-chfi/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Digital Forensics Analyst (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Digital Forensics Analyst (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Digital Forensics Analyst (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "net-sec": {
+        "title": "Network Security Engineer (Jr)",
+        "icon": "\ud83d\udd78\ufe0f",
+        "team": "Architecture & Engineering",
+        "summary": "Designs, implements, and manages security measures for network infrastructure.",
+        "deepDive": "Designs, implements, and manages security measures for network infrastructure. They configure firewalls, VPNs, routers, and switches, ensuring data flows securely and unauthorized access is blocked at the network perimeter.",
+        "mindset": "Architectural and precise. A bad firewall rule can accidentally take the entire company offline.",
+        "tools": [
+            "Deep Networking (Routing/Switching)",
+            "Firewall configuration (Palo Alto, Fortinet)",
+            "VPN protocols",
+            "Network architecture"
+        ],
+        "certs": [
+            "CCNA",
+            "CompTIA Security+",
+            "Vendor specific (e.g., PCNSA)"
+        ],
+        "exp": [
+            "Building complex networks in Packet Tracer",
+            "Configuring a pfSense firewall from scratch"
+        ],
+        "skills": [
+            10,
+            4,
+            6,
+            7,
+            3
+        ],
+        "env": [
+            8,
+            5,
+            7
+        ],
+        "x": 3,
+        "y": 8.5,
+        "references": [
+            {
+                "name": "Cisco CCNA Certification",
+                "url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html"
+            },
+            {
+                "name": "Palo Alto Networks PCNSA",
+                "url": "https://www.paloaltonetworks.com/services/education/certification#pcnsa"
+            },
+            {
+                "name": "Packet Tracer Network Simulator",
+                "url": "https://www.netacad.com/courses/packet-tracer"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Network Security Engineer (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Network Security Engineer (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Network Security Engineer (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "cloud-sec": {
+        "title": "Cloud Security Associate",
+        "icon": "\u2601\ufe0f",
+        "team": "Architecture & Engineering",
+        "summary": "Secures data and applications hosted in AWS, Azure, or GCP.",
+        "deepDive": "Secures data and applications hosted in cloud environments (AWS, Azure, GCP). They configure IAM roles, manage cloud firewalls, ensure secure deployment pipelines, and monitor for cloud-specific misconfigurations.",
+        "mindset": "Agile and code-friendly. You must understand DevSecOps processes to secure modern ephemeral architecture.",
+        "tools": [
+            "Cloud platforms (AWS/Azure/GCP)",
+            "Infrastructure as Code (Terraform)",
+            "Cloud networking (VPCs)",
+            "Container security basics"
+        ],
+        "certs": [
+            "AWS Certified Security",
+            "Microsoft Azure Security Technologies",
+            "CCSP"
+        ],
+        "exp": [
+            "Deploying a secure web app on AWS using least privilege IAM roles",
+            "Auditing cloud environments using Cloudsplaining"
+        ],
+        "skills": [
+            7,
+            6,
+            6,
+            7,
+            5
+        ],
+        "env": [
+            6,
+            6,
+            8
+        ],
+        "x": 4.5,
+        "y": 8,
+        "references": [
+            {
+                "name": "AWS Certified Security - Specialty",
+                "url": "https://aws.amazon.com/certification/certified-security-specialty/"
+            },
+            {
+                "name": "ISC2 Certified Cloud Security Professional (CCSP)",
+                "url": "https://www.isc2.org/Certifications/CCSP"
+            },
+            {
+                "name": "Cloudsplaining AWS Auditing",
+                "url": "https://github.com/salesforce/cloudsplaining"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Cloud Security Associate?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Cloud Security Associate?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Cloud Security Associate?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "app-sec": {
+        "title": "Application Security Analyst (Jr)",
+        "icon": "\ud83d\udcf1",
+        "team": "Architecture & Engineering",
+        "summary": "Focuses on making software secure from the inside out during development.",
+        "deepDive": "Focuses on making software secure from the inside out. They review code for vulnerabilities, perform dynamic and static analysis (DAST/SAST) during development, and work closely with developers to teach secure coding practices.",
+        "mindset": "Developer-empathetic. You are a coach helping engineering teams write safer software without slowing them down.",
+        "tools": [
+            "Secure coding practices (OWASP Top 10)",
+            "Code review",
+            "SAST/DAST tools",
+            "Understanding of SDLC"
+        ],
+        "certs": [
+            "CASE",
+            "CSSLP"
+        ],
+        "exp": [
+            "Finding and fixing vulnerabilities in OWASP Juice Shop",
+            "Integrating a security linter into a GitHub Actions pipeline"
+        ],
+        "skills": [
+            4,
+            9,
+            6,
+            8,
+            4
+        ],
+        "env": [
+            5,
+            6,
+            9
+        ],
+        "x": 4,
+        "y": 8.5,
+        "references": [
+            {
+                "name": "OWASP Top 10",
+                "url": "https://owasp.org/www-project-top-ten/"
+            },
+            {
+                "name": "OWASP Juice Shop",
+                "url": "https://owasp.org/www-project-juice-shop/"
+            },
+            {
+                "name": "ISC2 CSSLP Secure Software",
+                "url": "https://www.isc2.org/Certifications/CSSLP"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Application Security Analyst (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Application Security Analyst (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Application Security Analyst (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "iam-analyst": {
+        "title": "Identity & Access Management (IAM)",
+        "icon": "\ud83d\udd11",
+        "team": "Architecture & Engineering",
+        "summary": "Ensures the right people have the right access to the right resources.",
+        "deepDive": "Ensures the right people have the right access to the right resources. They manage user lifecycles, implement Multi-Factor Authentication (MFA), Single Sign-On (SSO), and conduct routine access reviews.",
+        "mindset": "Methodical and strict. You are the bouncer enforcing the Principle of Least Privilege.",
+        "tools": [
+            "Active Directory / Entra ID",
+            "SSO protocols (SAML, OAuth)",
+            "Role-Based Access Control (RBAC)",
+            "Privileged Access Management"
+        ],
+        "certs": [
+            "CompTIA Security+",
+            "Vendor certs (Okta, CyberArk)"
+        ],
+        "exp": [
+            "Setting up an Okta developer tenant",
+            "Configuring SAML authentication for an application"
+        ],
+        "skills": [
+            5,
+            4,
+            4,
+            7,
+            8
+        ],
+        "env": [
+            5,
+            4,
+            5
+        ],
+        "x": 6.5,
+        "y": 6.5,
+        "references": [
+            {
+                "name": "Okta Developer Documentation",
+                "url": "https://developer.okta.com/"
+            },
+            {
+                "name": "OAuth 2.0 Simplified",
+                "url": "https://oauth.net/2/"
+            },
+            {
+                "name": "CyberArk PAS Training",
+                "url": "https://training.cyberark.com/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Identity & Access Management (IAM)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Identity & Access Management (IAM)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Identity & Access Management (IAM)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "grc-analyst": {
+        "title": "GRC Analyst",
+        "icon": "\u2696\ufe0f",
+        "team": "Governance & Risk",
+        "summary": "Aligns IT security goals with business objectives and compliance.",
+        "deepDive": "Aligns IT goals with business objectives while managing risk and meeting regulatory requirements. They write security policies, conduct risk assessments, manage third-party vendor risk, and ensure compliance with frameworks like GDPR or NIST.",
+        "mindset": "Business-aligned and communicative. You translate technical risks into business language for executives.",
+        "tools": [
+            "Security Frameworks (NIST CSF, ISO 27001)",
+            "Risk assessment methodologies",
+            "Policy writing",
+            "Regulatory compliance"
+        ],
+        "certs": [
+            "CRISC",
+            "CGRC"
+        ],
+        "exp": [
+            "Performing a gap analysis against the NIST CSF",
+            "Drafting an incident response policy"
+        ],
+        "skills": [
+            3,
+            1,
+            3,
+            4,
+            10
+        ],
+        "env": [
+            4,
+            7,
+            3
+        ],
+        "x": 9.5,
+        "y": 3,
+        "references": [
+            {
+                "name": "ISACA Certified in Risk and Information Systems Control (CRISC)",
+                "url": "https://www.isaca.org/credentialing/crisc"
+            },
+            {
+                "name": "ISC2 Certified in Governance, Risk and Compliance (CGRC)",
+                "url": "https://www.isc2.org/Certifications/CGRC"
+            },
+            {
+                "name": "ISO 27001 Official Specification",
+                "url": "https://www.iso.org/isoiec-27001-information-security.html"
+            }
+        ],
+        "interviewQuestions": [
+            "ro.linkedin.com/jobs/view/senior-it-security-engineer-at-inetum-4203431780?"
+        ]
+    },
+    "risk-analyst": {
+        "title": "Risk & Compliance Analyst",
+        "icon": "\ud83d\udcca",
+        "team": "Governance & Risk",
+        "summary": "Focuses specifically on quantifying risk and ensuring adherence to standards.",
+        "deepDive": "Similar to GRC, focusing specifically on quantifying risk and ensuring the organization adheres to legal standards. They often act as a bridge between technical teams and legal/executive leadership.",
+        "mindset": "Analytical and legally minded. Highly focused on probability, impact, and auditing requirements.",
+        "tools": [
+            "Risk quantification",
+            "Audit preparation",
+            "Data privacy laws",
+            "Control mapping"
+        ],
+        "certs": [
+            "CIPP",
+            "CRISC"
+        ],
+        "exp": [
+            "Mapping technical controls to compliance requirements (e.g., PCI-DSS)"
+        ],
+        "skills": [
+            3,
+            1,
+            3,
+            4,
+            9
+        ],
+        "env": [
+            5,
+            6,
+            4
+        ],
+        "x": 9,
+        "y": 3.5,
+        "references": [
+            {
+                "name": "PCI Security Standards Council",
+                "url": "https://www.pcisecuritystandards.org/"
+            },
+            {
+                "name": "IAPP Certified Information Privacy Professional (CIPP)",
+                "url": "https://iapp.org/certify/cipp/"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Risk & Compliance Analyst?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Risk & Compliance Analyst?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Risk & Compliance Analyst?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "auditor": {
+        "title": "Security Auditor (Jr)",
+        "icon": "\ud83d\udcdd",
+        "team": "Governance & Risk",
+        "summary": "Independently evaluates an organization's security controls formally.",
+        "deepDive": "Independently evaluates an organization's security controls to ensure they are designed and operating effectively according to policies or external standards. They look for evidence of compliance and report findings.",
+        "mindset": "Objective, skeptical, and thorough. Must verify claims with hard evidence.",
+        "tools": [
+            "Auditing principles",
+            "Evidence collection",
+            "Understanding of technical controls",
+            "Report writing"
+        ],
+        "certs": [
+            "CISA (Target cert)",
+            "CompTIA Security+"
+        ],
+        "exp": [
+            "Reviewing system logs to verify access controls",
+            "Participating in a mock IT audit"
+        ],
+        "skills": [
+            4,
+            2,
+            4,
+            5,
+            9
+        ],
+        "env": [
+            6,
+            7,
+            4
+        ],
+        "x": 8.5,
+        "y": 4,
+        "references": [
+            {
+                "name": "ISACA Certified Information Systems Auditor (CISA)",
+                "url": "https://www.isaca.org/credentialing/cisa"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a Security Auditor (Jr)?",
+            "How do you stay updated with the latest cybersecurity threats relevant to Security Auditor (Jr)?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to Security Auditor (Jr)?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    },
+    "it-sec-spec": {
+        "title": "IT Security Specialist",
+        "icon": "\ud83d\udcbc",
+        "team": "Governance & Risk",
+        "summary": "A versatile role bridging technical implementation and policy governance.",
+        "deepDive": "A versatile role bridging the gap between technical implementation and policy. They might help design security architecture, consult with IT teams on secure configurations, and participate in risk management activities.",
+        "mindset": "Flexible and consultative. Acts as an internal adviser for general IT security best practices.",
+        "tools": [
+            "Broad IT knowledge",
+            "Security architecture concepts",
+            "Consulting skills",
+            "Project management basics"
+        ],
+        "certs": [
+            "CISSP (Long term goal)",
+            "CASP+"
+        ],
+        "exp": [
+            "Advising a development team on security best practices",
+            "Reviewing the architecture of a new IT system"
+        ],
+        "skills": [
+            6,
+            3,
+            5,
+            6,
+            7
+        ],
+        "env": [
+            5,
+            6,
+            5
+        ],
+        "x": 7.5,
+        "y": 5.5,
+        "references": [
+            {
+                "name": "ISC2 Certified Information Systems Security Professional (CISSP)",
+                "url": "https://www.isc2.org/Certifications/CISSP"
+            },
+            {
+                "name": "CompTIA Advanced Security Practitioner (CASP+)",
+                "url": "https://www.comptia.org/certifications/comptia-advanced-security-practitioner"
+            }
+        ],
+        "interviewQuestions": [
+            "Can you describe your process for investigating a potential security incident as a IT Security Specialist?",
+            "How do you stay updated with the latest cybersecurity threats relevant to IT Security Specialist?",
+            "Describe a time you had to explain a complex technical issue to a non-technical stakeholder.",
+            "What methodologies do you adhere to when performing tasks related to IT Security Specialist?",
+            "How would you handle a high-priority alert that turns out to be a false positive?"
+        ]
+    }
+}

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Career Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Slate & Blue-Gray (Slate-50 bg, Slate-800 text, Blue-600 interactive, Emerald-600 positive indicators) -->
+    <!-- Application Structure Plan: A dual-pane dashboard designed to handle 20 distinct data points without cognitive overload. The left pane provides persistent, categorized navigation. The right pane is dynamic: it defaults to a 'Macro Landscape' scatter plot allowing users to visually discover roles based on their technical vs. governance focus. Upon selecting a role, the right pane transitions to a 'Micro Profile' view, detailing specific work tasks, skills, and certs, alongside a localized radar chart to instantly communicate the role's specific competency footprint. -->
+    <!-- Visualization & Content Choices: 
+         Report Info: 20 Cybersecurity Roles -> Goal: Compare/Inform -> Viz: Scatter Plot (Macro context) & Radar Chart (Micro profile) -> Interaction: Point-and-click filtering, sidebar nav -> Justification: Scatter plots reveal structural groupings (e.g., highly technical vs highly procedural). Radar charts quickly communicate multi-dimensional skill requirements without overwhelming text. -> Library/Method: Chart.js Canvas. Confirming NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+                max-height: 450px;
+            }
+        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden selection:bg-blue-200 selection:text-blue-900">
+
+    <header class="bg-white border-b border-slate-200 shadow-sm shrink-0 z-20">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🛡️</span>
+                <h1 class="text-xl font-bold text-slate-900 tracking-tight">InfoSec Career Navigator</h1>
+            </div>
+            <button id="btn-home" class="text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors px-3 py-1.5 rounded-md hover:bg-blue-50">
+                📊 View Landscape Map
+            </button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden max-w-screen-2xl mx-auto w-full">
+        
+        <aside class="w-72 sm:w-80 bg-slate-100/50 border-r border-slate-200 flex flex-col shrink-0 h-full overflow-hidden">
+            <div class="p-4 border-b border-slate-200 bg-slate-100 shrink-0">
+                <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Role Directory</h2>
+                <p class="text-xs text-slate-500 mt-1">Select a role to view details</p>
+            </div>
+            <nav class="flex-1 overflow-y-auto custom-scroll p-3 space-y-6" id="sidebar-nav"></nav>
+        </aside>
+
+        <main class="flex-1 bg-white relative overflow-y-auto custom-scroll">
+            
+            <section id="view-landscape" class="absolute inset-0 p-6 lg:p-10 transition-opacity duration-300 opacity-100 overflow-y-auto custom-scroll">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-4">The Cybersecurity Landscape</h2>
+                        <p class="text-slate-600 leading-relaxed text-lg">
+                            The cybersecurity field is vast, ranging from deeply technical roles focused on systems and code, to business-aligned roles focused on policy, risk, and compliance. This interactive map plots all 20 roles based on their core focus areas. 
+                        </p>
+                        <p class="text-slate-500 mt-2 text-sm bg-blue-50 p-3 rounded-md border border-blue-100">
+                            <strong>How to use:</strong> Hover over the points to identify roles. Click any point on the chart (or use the sidebar) to dive deep into a specific role's daily work, required skills, and certification pathways.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4 sm:p-6 flex justify-center items-center">
+                        <div class="chart-container w-full">
+                            <canvas id="landscapeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-profile" class="absolute inset-0 p-6 lg:p-10 transition-opacity duration-300 opacity-0 pointer-events-none overflow-y-auto custom-scroll bg-slate-50">
+                <div class="max-w-5xl mx-auto">
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                        <div class="p-6 sm:p-8 md:p-10 border-b border-slate-100 bg-gradient-to-br from-white to-slate-50">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span id="profile-icon" class="text-4xl"></span>
+                                <div>
+                                    <span id="profile-category" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 uppercase tracking-wide mb-1"></span>
+                                    <h2 id="profile-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"></h2>
+                                </div>
+                            </div>
+                            <p id="profile-work" class="text-lg text-slate-600 leading-relaxed max-w-3xl mt-6"></p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                            <div class="p-6 sm:p-8">
+                                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2"><span>📊</span> Skill Profile Footprint</h3>
+                                <p class="text-sm text-slate-500 mb-6">A visual breakdown of the primary competency areas required for success in this role.</p>
+                                <div class="chart-container w-full" style="height: 300px; max-height: 350px;">
+                                    <canvas id="radarChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="p-6 sm:p-8 space-y-8 bg-slate-50/50">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2"><span>💻</span> Technical Skills</h3>
+                                    <div id="profile-skills" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2"><span>📜</span> Relevant Certifications</h3>
+                                    <ul id="profile-certs" class="space-y-2 text-slate-700"></ul>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2"><span>🛠️</span> Practical Experience</h3>
+                                    <ul id="profile-experience" class="space-y-2 text-slate-700"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const ROLES_DATA = [
+            { id: 'soc', title: 'SOC Analyst', cat: 'Defense & Operations', icon: '👁️', x: 4, y: 7, radar: [7, 4, 8, 9, 3], 
+              work: 'The frontline eyes on glass. SOC (Security Operations Center) Analysts continuously monitor networks and systems for malicious activity, triage security alerts from SIEM tools, and perform initial incident investigations to determine if an alert is a false positive or a real threat.',
+              skills: ['SIEM (Splunk, Sentinel, ELK)', 'Log Analysis', 'Network Protocols (TCP/IP)', 'Intrusion Detection (IDS/IPS)', 'Basic Threat Intelligence'],
+              certs: ['CompTIA Security+', 'CompTIA CySA+', 'BTL1 (Blue Team Level 1)', 'Cisco CyberOps Associate'],
+              exp: ['Setting up a home lab with Elastic Security or Splunk Free', 'Practicing on TryHackMe (SOC Paths)', 'Analyzing PCAP files with Wireshark'] },
+            { id: 'ir', title: 'Incident Response Analyst (Jr)', cat: 'Defense & Operations', icon: '🚒', x: 5, y: 8, radar: [8, 5, 9, 8, 4],
+              work: 'When a breach occurs, they are the firefighters. They identify the scope of an attack, contain the threat to prevent further damage, eradicate the attacker\'s presence, and help recover systems securely. They document the entire process meticulously.',
+              skills: ['Digital Forensics basics', 'Malware containment', 'System internals (Windows/Linux)', 'Scripting (Python/PowerShell)', 'Root Cause Analysis'],
+              certs: ['GCIH', 'CompTIA CySA+', 'EC-Council ECIH'],
+              exp: ['Participating in tabletop exercises', 'Analyzing memory dumps with Volatility', 'Playing Blue Team CTFs'] },
+            { id: 'endpoint', title: 'Endpoint Security Analyst', cat: 'Defense & Operations', icon: '💻', x: 4, y: 7.5, radar: [6, 5, 9, 9, 3],
+              work: 'Focuses specifically on securing user devices (laptops, phones, servers). They manage and tune Endpoint Detection and Response (EDR) solutions, investigate alerts originating from endpoints, and ensure antivirus and device policies are enforced.',
+              skills: ['EDR Tools (CrowdStrike, Defender for Endpoint)', 'OS Internals (Registry, Daemons)', 'Policy configuration', 'Malware behavior analysis'],
+              certs: ['Microsoft SC-200', 'CompTIA Security+'],
+              exp: ['Deploying open-source EDR like Wazuh', 'Writing custom detection rules for specific endpoint behaviors'] },
+            { id: 'sec-support', title: 'Security Support Engineer', cat: 'Defense & Operations', icon: '🔧', x: 4.5, y: 6, radar: [7, 4, 6, 8, 3],
+              work: 'Maintains the health of security infrastructure. They troubleshoot issues with firewalls, proxies, and security software, handle user access issues, and ensure security tools are patched and functioning correctly.',
+              skills: ['Helpdesk/Ticketing systems', 'Firewall administration (basic)', 'Troubleshooting OS/Network issues', 'Customer service'],
+              certs: ['CompTIA Network+', 'CompTIA Security+', 'ITIL Foundation'],
+              exp: ['Working in IT Helpdesk or Sysadmin roles', 'Configuring pfSense or Pi-hole in a home lab'] },
+            { id: 'cyber-tech', title: 'Cybersecurity Technician', cat: 'Defense & Operations', icon: '🧰', x: 3, y: 5, radar: [6, 3, 5, 7, 2],
+              work: 'An entry-level role often focused on implementing technical controls, performing routine maintenance on security systems, running basic vulnerability scans, and assisting senior analysts with data collection.',
+              skills: ['Basic Networking', 'System Administration', 'Running automated tools (Nessus, Nmap)'],
+              certs: ['CompTIA Security+', 'CompTIA Network+'],
+              exp: ['Setting up virtual machines', 'Practicing command-line navigation in Linux and Windows'] },
+            { id: 'sec-analyst', title: 'Security Analyst', cat: 'Defense & Operations', icon: '🔍', x: 5.5, y: 6.5, radar: [6, 4, 6, 7, 5],
+              work: 'A broad title. Often similar to a SOC Analyst but may have wider responsibilities including reviewing security policies, assessing general risks, managing access controls, and generating security reports for management.',
+              skills: ['Risk Assessment basics', 'Security tool management', 'Reporting and documentation', 'General IT security principles'],
+              certs: ['CompTIA Security+', 'SSCP'],
+              exp: ['General IT experience', 'Writing basic security policy drafts for mock scenarios'] },
+            { id: 'infosec-analyst', title: 'Information Security Analyst', cat: 'Defense & Operations', icon: '📋', x: 6, y: 6, radar: [6, 3, 6, 6, 6],
+              work: 'Often used interchangeably with Security Analyst, but leans towards the protection of information assets (data) rather than just technical infrastructure. Involves data classification, DLP (Data Loss Prevention) monitoring, and ensuring confidentiality.',
+              skills: ['Data Loss Prevention (DLP)', 'Access Control management', 'Security Auditing basics', 'Communication skills'],
+              certs: ['CompTIA Security+', 'CISM (for seniors, good to aim for)'],
+              exp: ['Managing user permissions in Active Directory', 'Implementing file encryption protocols'] },
+            { id: 'pentester', title: 'Penetration Tester (Jr)', cat: 'Offense & Assessment', icon: '⚔️', x: 2, y: 9.5, radar: [8, 8, 8, 9, 2],
+              work: 'Ethical hackers hired to find vulnerabilities before the bad guys do. They simulate cyberattacks against networks, applications, or physical facilities, exploit weaknesses to prove impact, and write detailed reports on how to fix them.',
+              skills: ['Kali Linux', 'Exploitation frameworks (Metasploit)', 'Web App testing (Burp Suite)', 'Scripting (Python, Bash)', 'Networking deep dive'],
+              certs: ['eJPT', 'OSCP (Gold Standard)', 'CompTIA PenTest+'],
+              exp: ['HackTheBox, TryHackMe, VulnHub', 'Bug bounty programs (HackerOne)', 'Writing custom exploitation scripts'] },
+            { id: 'vuln-analyst', title: 'Vulnerability Analyst', cat: 'Offense & Assessment', icon: '🎯', x: 4.5, y: 7, radar: [7, 4, 6, 9, 4],
+              work: 'Focuses on identifying and managing vulnerabilities continuously. They run scanning tools, interpret the results, prioritize flaws based on risk, and coordinate with IT teams to ensure patches are applied.',
+              skills: ['Vulnerability Scanners (Nessus, Qualys)', 'CVSS Scoring', 'Patch management processes', 'Risk prioritization'],
+              certs: ['CompTIA CySA+', 'Vendor specific scanner certs'],
+              exp: ['Running OpenVAS against a home lab environment', 'Researching CVEs and explaining their impact'] },
+            { id: 'malware', title: 'Malware Analyst (Jr)', cat: 'Offense & Assessment', icon: '🦠', x: 1.5, y: 9, radar: [6, 9, 10, 7, 1],
+              work: 'Reverse engineers malicious software to understand how it works, what it does, and who might have created it. They use controlled environments to safely detonate malware and analyze its code to build defenses.',
+              skills: ['Reverse Engineering (Ghidra, IDA Pro)', 'Assembly Language (x86/x64)', 'C/C++', 'Dynamic analysis (Sandboxing)'],
+              certs: ['GREM', 'eJPT (as a stepping stone)'],
+              exp: ['Analyzing known malware samples in a secure VM (Cuckoo Sandbox)', 'Solving reverse engineering challenges'] },
+            { id: 'threat-intel', title: 'Threat Intelligence Analyst (Jr)', cat: 'Offense & Assessment', icon: '🕵️', x: 6.5, y: 7.5, radar: [5, 4, 7, 8, 6],
+              work: 'Gathers and analyzes information about cyber threats and adversary groups. They track actor tactics, techniques, and procedures (TTPs), monitor the dark web, and provide actionable intelligence to defensive teams to preempt attacks.',
+              skills: ['OSINT', 'MITRE ATT&CK Framework', 'Data analysis and correlation', 'Report writing'],
+              certs: ['CTIA', 'FOR578'],
+              exp: ['Creating YARA rules', 'Writing a profile on a known APT group based on public reports'] },
+            { id: 'forensics', title: 'Digital Forensics Analyst (Jr)', cat: 'Offense & Assessment', icon: '🔬', x: 3.5, y: 8.5, radar: [5, 4, 9, 8, 5],
+              work: 'The CSIs of the cyber world. They recover and investigate material found in digital devices, often for legal evidence. They analyze hard drives, memory, and network traffic to piece together how a breach occurred.',
+              skills: ['Forensic imaging tools (FTK, EnCase, Autopsy)', 'File system analysis', 'Memory forensics', 'Chain of custody procedures'],
+              certs: ['GCFA', 'CHFI'],
+              exp: ['Using Autopsy on dummy disk images', 'Recovering deleted files', 'Analyzing network PCAPs for exfiltrated data'] },
+            { id: 'net-sec', title: 'Network Security Engineer (Jr)', cat: 'Architecture & Engineering', icon: '🕸️', x: 3, y: 8.5, radar: [10, 4, 6, 7, 3],
+              work: 'Designs, implements, and manages security measures for network infrastructure. They configure firewalls, VPNs, routers, and switches, ensuring data flows securely and unauthorized access is blocked at the network perimeter.',
+              skills: ['Deep Networking (Routing/Switching)', 'Firewall configuration (Palo Alto, Fortinet)', 'VPN protocols', 'Network architecture'],
+              certs: ['CCNA', 'CompTIA Security+', 'Vendor specific (e.g., PCNSA)'],
+              exp: ['Building complex networks in Packet Tracer', 'Configuring a pfSense firewall from scratch'] },
+            { id: 'cloud-sec', title: 'Cloud Security Associate', cat: 'Architecture & Engineering', icon: '☁️', x: 4.5, y: 8, radar: [7, 6, 6, 7, 5],
+              work: 'Secures data and applications hosted in cloud environments (AWS, Azure, GCP). They configure IAM roles, manage cloud firewalls, ensure secure deployment pipelines, and monitor for cloud-specific misconfigurations.',
+              skills: ['Cloud platforms (AWS/Azure/GCP)', 'Infrastructure as Code (Terraform)', 'Cloud networking (VPCs)', 'Container security basics'],
+              certs: ['AWS Certified Security', 'Microsoft Azure Security Technologies', 'CCSP'],
+              exp: ['Deploying a secure web app on AWS using least privilege IAM roles', 'Auditing cloud environments using Cloudsplaining'] },
+            { id: 'app-sec', title: 'Application Security Analyst (Jr)', cat: 'Architecture & Engineering', icon: '📱', x: 4, y: 8.5, radar: [4, 9, 6, 8, 4],
+              work: 'Focuses on making software secure from the inside out. They review code for vulnerabilities, perform dynamic and static analysis (DAST/SAST) during development, and work closely with developers to teach secure coding practices.',
+              skills: ['Secure coding practices (OWASP Top 10)', 'Code review', 'SAST/DAST tools', 'Understanding of SDLC'],
+              certs: ['CASE', 'CSSLP'],
+              exp: ['Finding and fixing vulnerabilities in OWASP Juice Shop', 'Integrating a security linter into a GitHub Actions pipeline'] },
+            { id: 'iam-analyst', title: 'Identity & Access Management (IAM)', cat: 'Architecture & Engineering', icon: '🔑', x: 6.5, y: 6.5, radar: [5, 4, 4, 7, 8],
+              work: 'Ensures the right people have the right access to the right resources. They manage user lifecycles, implement Multi-Factor Authentication (MFA), Single Sign-On (SSO), and conduct routine access reviews.',
+              skills: ['Active Directory / Entra ID', 'SSO protocols (SAML, OAuth)', 'Role-Based Access Control (RBAC)', 'Privileged Access Management'],
+              certs: ['CompTIA Security+', 'Vendor certs (Okta, CyberArk)'],
+              exp: ['Setting up an Okta developer tenant', 'Configuring SAML authentication for an application'] },
+            { id: 'grc-analyst', title: 'GRC Analyst', cat: 'Governance & Risk', icon: '⚖️', x: 9.5, y: 3, radar: [3, 1, 3, 4, 10],
+              work: 'Aligns IT goals with business objectives while managing risk and meeting regulatory requirements. They write security policies, conduct risk assessments, manage third-party vendor risk, and ensure compliance with frameworks like GDPR or NIST.',
+              skills: ['Security Frameworks (NIST CSF, ISO 27001)', 'Risk assessment methodologies', 'Policy writing', 'Regulatory compliance'],
+              certs: ['CRISC', 'CGRC'],
+              exp: ['Performing a gap analysis against the NIST CSF', 'Drafting an incident response policy'] },
+            { id: 'risk-analyst', title: 'Risk & Compliance Analyst', cat: 'Governance & Risk', icon: '📊', x: 9, y: 3.5, radar: [3, 1, 3, 4, 9.5],
+              work: 'Similar to GRC, focusing specifically on quantifying risk and ensuring the organization adheres to legal standards. They often act as a bridge between technical teams and legal/executive leadership.',
+              skills: ['Risk quantification', 'Audit preparation', 'Data privacy laws', 'Control mapping'],
+              certs: ['CIPP', 'CRISC'],
+              exp: ['Mapping technical controls to compliance requirements (e.g., PCI-DSS)'] },
+            { id: 'auditor', title: 'Security Auditor (Jr)', cat: 'Governance & Risk', icon: '📝', x: 8.5, y: 4, radar: [4, 2, 4, 5, 9],
+              work: 'Independently evaluates an organization\'s security controls to ensure they are designed and operating effectively according to policies or external standards. They look for evidence of compliance and report findings.',
+              skills: ['Auditing principles', 'Evidence collection', 'Understanding of technical controls', 'Report writing'],
+              certs: ['CISA (Target cert)', 'CompTIA Security+'],
+              exp: ['Reviewing system logs to verify access controls', 'Participating in a mock IT audit'] },
+            { id: 'it-sec-spec', title: 'IT Security Specialist', cat: 'Governance & Risk', icon: '💼', x: 7.5, y: 5.5, radar: [6, 3, 5, 6, 7],
+              work: 'A versatile role bridging the gap between technical implementation and policy. They might help design security architecture, consult with IT teams on secure configurations, and participate in risk management activities.',
+              skills: ['Broad IT knowledge', 'Security architecture concepts', 'Consulting skills', 'Project management basics'],
+              certs: ['CISSP (Long term goal)', 'CASP+'],
+              exp: ['Advising a development team on security best practices', 'Reviewing the architecture of a new IT system'] }
+        ];
+
+        let state = {
+            currentView: 'landscape',
+            activeRole: null,
+            landscapeChartInst: null,
+            radarChartInst: null
+        };
+
+        const DOM = {
+            navSidebar: document.getElementById('sidebar-nav'),
+            btnHome: document.getElementById('btn-home'),
+            viewLandscape: document.getElementById('view-landscape'),
+            viewProfile: document.getElementById('view-profile'),
+            catIcon: document.getElementById('profile-icon'),
+            catLabel: document.getElementById('profile-category'),
+            title: document.getElementById('profile-title'),
+            work: document.getElementById('profile-work'),
+            skills: document.getElementById('profile-skills'),
+            certs: document.getElementById('profile-certs'),
+            exp: document.getElementById('profile-experience')
+        };
+
+        function init() {
+            renderSidebar();
+            renderLandscapeChart();
+            setupEvents();
+        }
+
+        function renderSidebar() {
+            const categories = [...new Set(ROLES_DATA.map(r => r.cat))];
+            let html = '';
+            
+            categories.forEach(cat => {
+                const rolesInCat = ROLES_DATA.filter(r => r.cat === cat);
+                html += `
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2 px-3">${cat}</h3>
+                        <ul class="space-y-1">
+                            ${rolesInCat.map(r => `
+                                <li>
+                                    <button data-id="${r.id}" class="role-btn w-full text-left px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-white hover:shadow-sm hover:text-blue-700 transition-all flex items-center gap-2 border border-transparent outline-none focus:ring-2 focus:ring-blue-500">
+                                        <span class="opacity-80">${r.icon}</span> <span class="truncate">${r.title}</span>
+                                    </button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+            DOM.navSidebar.innerHTML = html;
+        }
+
+        function renderLandscapeChart() {
+            const ctx = document.getElementById('landscapeChart').getContext('2d');
+            const categories = [...new Set(ROLES_DATA.map(r => r.cat))];
+            const colors = ['#2563eb', '#dc2626', '#059669', '#d97706'];
+
+            const datasets = categories.map((cat, index) => {
+                return {
+                    label: cat,
+                    data: ROLES_DATA.filter(r => r.cat === cat).map(r => ({ x: r.x, y: r.y, roleObj: r })),
+                    backgroundColor: colors[index % colors.length],
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 9
+                };
+            });
+
+            state.landscapeChartInst = new Chart(ctx, {
+                type: 'scatter',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            callbacks: {
+                                label: (context) => ' ' + context.raw.roleObj.title
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Governance & Process Focus ➡️', font: { weight: 'bold' } },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Technical Depth ⬆️', font: { weight: 'bold' } },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#f1f5f9' }
+                        }
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const dataIndex = elements[0].index;
+                            const datasetIndex = elements[0].datasetIndex;
+                            const role = state.landscapeChartInst.data.datasets[datasetIndex].data[dataIndex].roleObj;
+                            loadRole(role.id);
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadRole(id) {
+            const role = ROLES_DATA.find(r => r.id === id);
+            if (!role) return;
+
+            // Update UI State
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-blue-700', 'font-semibold', 'border-slate-200');
+            });
+            const activeBtn = document.querySelector(`.role-btn[data-id="${id}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'shadow-sm', 'text-blue-700', 'font-semibold', 'border-slate-200');
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Populate Data
+            DOM.catIcon.textContent = role.icon;
+            DOM.catLabel.textContent = role.cat;
+            DOM.title.textContent = role.title;
+            DOM.work.textContent = role.work;
+
+            DOM.skills.innerHTML = role.skills.map(s => 
+                `<span class="px-3 py-1 bg-slate-100 text-slate-700 rounded border border-slate-200 text-sm">${s}</span>`
+            ).join('');
+
+            DOM.certs.innerHTML = role.certs.map(c => 
+                `<li class="flex items-start gap-2 text-sm"><span class="text-blue-500 mt-0.5">▹</span> <span>${c}</span></li>`
+            ).join('');
+
+            DOM.exp.innerHTML = role.exp.map(e => 
+                `<li class="flex items-start gap-2 text-sm"><span class="text-emerald-500 mt-0.5">▹</span> <span>${e}</span></li>`
+            ).join('');
+
+            renderRadarChart(role);
+            switchView('profile');
+        }
+
+        function renderRadarChart(role) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (state.radarChartInst) state.radarChartInst.destroy();
+
+            state.radarChartInst = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Networking & Infra', 'Coding & Scripting', 'OS & Internals', 'Analysis & Tools', 'Policy & Risk'],
+                    datasets: [{
+                        label: 'Skill Level Focus',
+                        data: role.radar,
+                        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                        borderColor: 'rgba(37, 99, 235, 0.8)',
+                        pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(37, 99, 235, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#e2e8f0' },
+                            angleLines: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 11, family: 'sans-serif' }, color: '#64748b' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => ` Level: ${context.raw}/10`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function switchView(viewName) {
+            if (state.currentView === viewName) return;
+            state.currentView = viewName;
+
+            if (viewName === 'landscape') {
+                DOM.viewProfile.classList.remove('opacity-100');
+                DOM.viewProfile.classList.add('opacity-0', 'pointer-events-none');
+                
+                document.querySelectorAll('.role-btn').forEach(btn => {
+                    btn.classList.remove('bg-white', 'shadow-sm', 'text-blue-700', 'font-semibold', 'border-slate-200');
+                });
+
+                setTimeout(() => {
+                    DOM.viewLandscape.classList.remove('opacity-0', 'pointer-events-none');
+                    DOM.viewLandscape.classList.add('opacity-100');
+                }, 150);
+            } else {
+                DOM.viewLandscape.classList.remove('opacity-100');
+                DOM.viewLandscape.classList.add('opacity-0', 'pointer-events-none');
+
+                setTimeout(() => {
+                    DOM.viewProfile.classList.remove('opacity-0', 'pointer-events-none');
+                    DOM.viewProfile.classList.add('opacity-100');
+                }, 150);
+            }
+        }
+
+        function setupEvents() {
+            DOM.btnHome.addEventListener('click', () => switchView('landscape'));
+            
+            DOM.navSidebar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.role-btn');
+                if (btn) loadRole(btn.dataset.id);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
